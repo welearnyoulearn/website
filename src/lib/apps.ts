@@ -71,6 +71,7 @@ export const apps: WlylApp[] = [
     summary:
       "Teachers handle marks, results, the exam schedule and syllabus progress for their classes, and answer student doubts from their phone.",
     bullets: [
+      "Mark class attendance in a few taps",
       "Class marks and results, including decimal marks",
       "Exam schedule for every class they teach",
       "Syllabus progress, chapter by chapter",
@@ -79,6 +80,7 @@ export const apps: WlylApp[] = [
       "Signing a teacher out from school also stops their phone alerts",
     ],
     featureList: [
+      "Attendance marking",
       "Marks entry",
       "Exam schedule",
       "Syllabus tracking",
