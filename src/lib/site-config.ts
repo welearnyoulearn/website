@@ -6,7 +6,7 @@ export const siteConfig = {
   alternateNames: ["WLYL", "We Learn You Learn", "WeLearn YouLearn", "welearnyoulearn"],
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://welcome.welearnyoulearn.com",
   description:
-    "WLYL (We Learn You Learn) is a school management platform for admins, teachers, students and parents. Built for CBSE and State Board schools across India.",
+    "WLYL (We Learn You Learn) is a complete school ecosystem: school management software with admin, teacher, student and parent portals and apps. Built for CBSE and State Board schools across India.",
   keywords: [
     "school management software",
     "school management system India",
@@ -24,6 +24,18 @@ export const siteConfig = {
     "student management platform",
     "school ERP software India",
     "school management app for parents",
+    "school ecosystem",
+    "school ecosystem platform",
+    "school management app",
+    "school app India",
+    "student app",
+    "teacher app",
+    "parent app",
+    "parent teacher communication app",
+    "student teacher parent app",
+    "daily quiz for students",
+    "report card software",
+    "school ERP for CBSE and State Board",
   ],
 };
 
