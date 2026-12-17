@@ -33,7 +33,7 @@ export const apps: WlylApp[] = [
     audience: "Parents",
     seoTitle: "WLYL Parent App — attendance, fees and results for parents",
     seoDescription:
-      "The WLYL (We Learn You Learn) parent app for Android: your child's attendance, fees, exams and mark sheets, calendar and school notices, in English or Telugu.",
+      "WLYL Parent App on Google Play: your child's attendance, fees, exams and mark sheets, calendar and school notices from WLYL (We Learn You Learn), in English or Telugu.",
     tagline: "Your child's school day, on your phone",
     summary:
       "Parents see attendance, fees, exam results, the calendar and school notices for each of their children, and get a push alert when something new arrives.",
@@ -66,7 +66,7 @@ export const apps: WlylApp[] = [
     audience: "Teachers",
     seoTitle: "WLYL Teacher App — marks, syllabus and student doubts",
     seoDescription:
-      "The WLYL (We Learn You Learn) teacher app for Android: enter class marks and results, follow the exam schedule and syllabus, and answer student doubts, with push alerts.",
+      "WLYL Teacher App on Google Play: mark attendance, enter exam marks, track the syllabus and answer student doubts in WLYL (We Learn You Learn), with push alerts.",
     tagline: "The classroom work that follows you home",
     summary:
       "Teachers handle marks, results, the exam schedule and syllabus progress for their classes, and answer student doubts from their phone.",
@@ -96,7 +96,7 @@ export const apps: WlylApp[] = [
     audience: "Students",
     seoTitle: "WLYL Student App — results, daily quiz and class updates",
     seoDescription:
-      "The WLYL (We Learn You Learn) student app for Android: results, a daily quiz, questions for teachers, a daily newspaper and class notifications.",
+      "WLYL Student App on Google Play: results, a daily quiz, questions for teachers, a daily newspaper and class notifications from WLYL (We Learn You Learn).",
     tagline: "Results, a daily quiz and every class update",
     summary:
       "Students check their results, take the daily quiz, ask their teachers questions, read the daily newspaper and get their class notifications.",
