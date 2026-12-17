@@ -4,10 +4,11 @@ import { Section, SectionHeading } from "@/components/marketing/section";
 import { CtaSection } from "@/components/marketing/cta-section";
 import { Hero } from "@/components/marketing/hero";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
-import { apps } from "@/lib/apps";
+import { apps, playDeveloperUrl } from "@/lib/apps";
+import { Button } from "@/components/ui/button";
 import { getFeatureAccent } from "@/lib/feature-accent";
 import { siteConfig } from "@/lib/site-config";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Smartphone } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "WLYL Apps — parent, teacher and student apps for Android",
@@ -24,8 +25,17 @@ const structuredData = {
   itemListElement: apps.map((app, i) => ({
     "@type": "ListItem",
     position: i + 1,
-    url: `${siteConfig.url}/apps/${app.slug}`,
-    name: app.name,
+    item: {
+      "@type": "MobileApplication",
+      "@id": `${siteConfig.url}/apps/${app.slug}#app`,
+      name: app.name,
+      url: `${siteConfig.url}/apps/${app.slug}`,
+      operatingSystem: "Android",
+      applicationCategory: "EducationalApplication",
+      ...(app.playStoreUrl
+        ? { installUrl: app.playStoreUrl, downloadUrl: app.playStoreUrl, sameAs: app.playStoreUrl }
+        : {}),
+    },
   })),
 };
 
@@ -40,8 +50,14 @@ export default function AppsPage() {
       <Hero
         eyebrow="Apps"
         title="One app for each person in the school"
-        description="Parents, teachers and students each get their own Android app. They use the same login and the same school data as the web portals, and send push alerts that open the right screen."
+        description="Parents, teachers and students each get their own Android app on Google Play. They use the same login and the same school data as the web portals, and send push alerts that open the right screen."
         variant="warm"
+        actions={
+          <Button size="lg" render={<a href={playDeveloperUrl} target="_blank" rel="noopener" />}>
+            <Smartphone className="size-4" />
+            See all WLYL apps on Google Play
+          </Button>
+        }
       />
 
       <Section>
@@ -57,8 +73,7 @@ export default function AppsPage() {
             const a = getFeatureAccent(app.accent);
             return (
               <RevealItem key={app.slug}>
-                <Link
-                  href={`/apps/${app.slug}`}
+                <div
                   className={`group flex h-full flex-col rounded-2xl border p-7 transition-shadow hover:shadow-lg ${a.tint}`}
                 >
                   <div className={`flex size-11 items-center justify-center rounded-xl text-white ${a.bg}`}>
@@ -67,11 +82,25 @@ export default function AppsPage() {
                   <h2 className="mt-5 text-xl font-semibold">{app.name}</h2>
                   <p className={`mt-1 text-sm font-medium ${a.text}`}>{app.tagline}</p>
                   <p className="mt-3 text-muted-foreground leading-relaxed">{app.summary}</p>
-                  <span className="mt-auto pt-6 inline-flex items-center gap-1 text-sm font-medium text-primary">
-                    About the {app.audience.toLowerCase()} app
-                    <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-                  </span>
-                </Link>
+                  <div className="mt-auto flex flex-wrap items-center gap-3 pt-6">
+                    {app.playStoreUrl && (
+                      <Button
+                        size="sm"
+                        render={<a href={app.playStoreUrl} target="_blank" rel="noopener" />}
+                      >
+                        <Smartphone className="size-4" />
+                        Get it on Google Play
+                      </Button>
+                    )}
+                    <Link
+                      href={`/apps/${app.slug}`}
+                      className="inline-flex items-center gap-1 text-sm font-medium text-primary"
+                    >
+                      About the {app.audience.toLowerCase()} app
+                      <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                    </Link>
+                  </div>
+                </div>
               </RevealItem>
             );
           })}

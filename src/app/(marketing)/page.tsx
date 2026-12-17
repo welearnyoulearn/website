@@ -30,6 +30,8 @@ import {
   Search,
   Gamepad2,
 } from "lucide-react";
+import { apps, playDeveloperUrl } from "@/lib/apps";
+import { getFeatureAccent } from "@/lib/feature-accent";
 
 export const metadata: Metadata = {
   title: {
@@ -275,6 +277,54 @@ export default function HomePage() {
               </RevealItem>
             ))}
           </RevealGroup>
+        </div>
+      </section>
+
+      {/* The three apps, each linked by the name people search for */}
+      <section className="py-20 sm:py-24">
+        <div className="mx-auto max-w-6xl px-6">
+          <Reveal className="mb-10">
+            <p className="font-mono text-xs tracking-widest uppercase text-muted-foreground">On Google Play</p>
+            <h2 className="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight text-balance">
+              WLYL apps for parents, teachers and students
+            </h2>
+          </Reveal>
+          <RevealGroup className="grid gap-5 md:grid-cols-3" stagger={0.08}>
+            {apps.map((app) => {
+              const a = getFeatureAccent(app.accent);
+              return (
+                <RevealItem key={app.slug}>
+                  <div className={`flex h-full flex-col rounded-2xl border p-6 ${a.tint}`}>
+                    <div className={`flex size-10 items-center justify-center rounded-xl text-white ${a.bg}`}>
+                      <app.icon className="size-5" />
+                    </div>
+                    <h3 className="mt-4 text-lg font-semibold">
+                      <Link href={`/apps/${app.slug}`} className="hover:underline">
+                        {app.name}
+                      </Link>
+                    </h3>
+                    <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{app.tagline}</p>
+                    {app.playStoreUrl && (
+                      <a
+                        href={app.playStoreUrl}
+                        target="_blank"
+                        rel="noopener"
+                        className={`mt-auto pt-5 inline-flex items-center gap-1 text-sm font-medium ${a.text}`}
+                      >
+                        Get the {app.name} on Google Play
+                        <ArrowRight className="size-4" />
+                      </a>
+                    )}
+                  </div>
+                </RevealItem>
+              );
+            })}
+          </RevealGroup>
+          <Reveal delay={0.1} className="mt-8">
+            <a href={playDeveloperUrl} target="_blank" rel="noopener" className="text-sm font-medium text-primary hover:underline">
+              See all WLYL apps on Google Play
+            </a>
+          </Reveal>
         </div>
       </section>
 
