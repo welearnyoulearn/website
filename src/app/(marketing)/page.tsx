@@ -27,9 +27,12 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "School management software for CBSE & State Board schools",
+  title: {
+    absolute:
+      "WLYL (We Learn You Learn) · School Management Software for Indian Schools",
+  },
   description:
-    "One platform for admins, teachers, students and parents that cuts manual work out of daily school operations — built for Indian schools.",
+    "WLYL is a school and student management platform for CBSE and State Board schools: attendance, fees, marks, syllabus and parent, teacher and student apps in one place.",
 };
 
 const highlights = [
@@ -159,7 +162,7 @@ export default function HomePage() {
       <Hero
         eyebrow="Now live — powering schools across India"
         title={<>Replace registers, Excel, and WhatsApp.<br className="hidden sm:block" /> Run everything from one platform.</>}
-        description="School Admin, Teacher, Student, and Parent — each with their own portal, all reading from the same data. Built for CBSE and State Board schools."
+        description="WLYL (We Learn You Learn) is school management software that gives the School Admin, Teacher, Student, and Parent each their own portal, all reading from the same data. Built for CBSE and State Board schools."
         actions={
           <>
             <Button size="lg" render={<Link href="/contact?intent=demo" />}>

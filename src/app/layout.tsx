@@ -16,10 +16,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — School Management Platform`,
+    default: `${siteConfig.shortName} (We Learn You Learn) — School Management Platform`,
     template: `%s · ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  applicationName: siteConfig.name,
   keywords: siteConfig.keywords,
   authors: [{ name: siteConfig.name }],
   creator: siteConfig.name,
@@ -51,14 +52,58 @@ export const metadata: Metadata = {
   },
 };
 
-const organizationJsonLd = {
+const logoUrl = `${siteConfig.url}/logos/WLYL_website_logo_transparent.png`;
+
+// One JSON-LD graph: who we are (Organization), the site's name and its other
+// spellings (WebSite, which Google uses for the site name shown in results),
+// and the product itself (SoftwareApplication).
+const structuredData = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: siteConfig.name,
-  url: siteConfig.url,
-  logo: `${siteConfig.url}/logos/WLYL_website_logo_transparent.png`,
-  description: siteConfig.description,
-  areaServed: "IN",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${siteConfig.url}/#organization`,
+      name: siteConfig.name,
+      alternateName: siteConfig.alternateNames,
+      url: siteConfig.url,
+      logo: logoUrl,
+      description: siteConfig.description,
+      areaServed: "IN",
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteConfig.url}/#website`,
+      name: siteConfig.name,
+      alternateName: siteConfig.alternateNames,
+      url: siteConfig.url,
+      inLanguage: "en-IN",
+      publisher: { "@id": `${siteConfig.url}/#organization` },
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${siteConfig.url}/#software`,
+      name: siteConfig.name,
+      alternateName: siteConfig.alternateNames,
+      applicationCategory: "EducationalApplication",
+      applicationSubCategory: "School management software",
+      operatingSystem: "Web, Android",
+      url: siteConfig.url,
+      image: logoUrl,
+      description: siteConfig.description,
+      publisher: { "@id": `${siteConfig.url}/#organization` },
+      featureList: [
+        "Admin, teacher, student and parent portals",
+        "Attendance tracking",
+        "Fee management",
+        "Expense management",
+        "Exam schedule and marks",
+        "Syllabus tracking",
+        "Announcements",
+        "Digital library",
+        "Academic calendar",
+      ],
+    },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -71,7 +116,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script
           type="application/ld+json"
           // eslint-disable-next-line react/no-danger
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
         {children}
       </body>
