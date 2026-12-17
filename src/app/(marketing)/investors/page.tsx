@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "For Investors",
+  title: "For Investors — WLYL school platform",
   description:
     "Technical depth, market opportunity, and an honest roadmap for WeLearnYouLearn — a multi-tenant school management platform for Indian schools.",
   alternates: { canonical: "/investors" },

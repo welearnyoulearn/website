@@ -13,9 +13,9 @@ import {
 import { Check, Minus } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Pricing",
+  title: "Pricing — WLYL school management plans",
   description:
-    "Three plans built around how much of the platform your school needs. Talk to us for current pricing.",
+    "WLYL (We Learn You Learn) has three plans for schools, built around how much of the platform your school needs. Talk to us for current pricing.",
   alternates: { canonical: "/pricing" },
   openGraph: { url: "/pricing" },
 };

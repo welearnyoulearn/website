@@ -56,7 +56,8 @@ const logoUrl = `${siteConfig.url}/logos/WLYL_website_logo_transparent.png`;
 
 // One JSON-LD graph: who we are (Organization), the site's name and its other
 // spellings (WebSite, which Google uses for the site name shown in results),
-// and the product itself (SoftwareApplication).
+// and the product itself (SoftwareApplication). Each app page adds its own
+// MobileApplication entry that points back to these by @id.
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
@@ -69,6 +70,7 @@ const structuredData = {
       logo: logoUrl,
       description: siteConfig.description,
       areaServed: "IN",
+      ...(siteConfig.sameAs.length > 0 ? { sameAs: siteConfig.sameAs } : {}),
     },
     {
       "@type": "WebSite",
@@ -87,7 +89,8 @@ const structuredData = {
       applicationCategory: "EducationalApplication",
       applicationSubCategory: "School management software",
       operatingSystem: "Web, Android",
-      url: siteConfig.url,
+      url: siteConfig.appUrl,
+      mainEntityOfPage: siteConfig.url,
       image: logoUrl,
       description: siteConfig.description,
       publisher: { "@id": `${siteConfig.url}/#organization` },

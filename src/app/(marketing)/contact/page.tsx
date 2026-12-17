@@ -7,9 +7,9 @@ import { DotField } from "@/components/marketing/graphics/dot-field";
 import { Mail, MapPin } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contact WLYL — request a demo",
   description:
-    "Get in touch with WeLearnYouLearn — request a demo, ask about pricing, or say hello.",
+    "Get in touch with WLYL (We Learn You Learn): request a demo of the school management platform and apps, ask about pricing, or say hello.",
   alternates: { canonical: "/contact" },
   openGraph: { url: "/contact" },
 };
