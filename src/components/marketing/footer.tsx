@@ -74,8 +74,8 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col-reverse gap-4 border-t pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-muted-foreground">
-            © {new Date().getFullYear()} WeLearnYouLearn. Built for Indian
-            schools.
+            © {new Date().getFullYear()} WeLearnYouLearn (WLYL, We Learn You
+            Learn). School management software built for Indian schools.
           </p>
         </div>
       </div>
