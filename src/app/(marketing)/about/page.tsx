@@ -27,7 +27,7 @@ const glance = [
   { label: "What it is", value: "A school management platform and school ecosystem" },
   { label: "Who uses it", value: "School admins, teachers, students and parents" },
   { label: "Where", value: "CBSE and State Board schools across India" },
-  { label: "How", value: "Web portals plus parent, teacher and student apps" },
+  { label: "How", value: "Web portals plus parent, teacher and student apps on Google Play" },
 ];
 
 export const metadata: Metadata = {

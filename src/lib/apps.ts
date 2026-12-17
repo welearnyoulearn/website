@@ -15,8 +15,8 @@ export type WlylApp = {
   tagline: string;
   summary: string;
   bullets: string[];
-  // Google Play listing. Leave empty until the app is published; the page then
-  // says to ask the school, and the structured data carries no download link.
+  // Google Play listing. Without one the page says to ask the school, and the
+  // structured data carries no download link.
   playStoreUrl?: string;
   // Features listed in structured data (short phrases).
   featureList: string[];
@@ -26,6 +26,7 @@ export type WlylApp = {
 export const apps: WlylApp[] = [
   {
     slug: "parent-app",
+    playStoreUrl: "https://play.google.com/store/apps/details?id=com.welearnyoulearn.wlyl",
     icon: Users,
     accent: "parent",
     name: "WLYL Parent App",
@@ -58,6 +59,7 @@ export const apps: WlylApp[] = [
   },
   {
     slug: "teacher-app",
+    playStoreUrl: "https://play.google.com/store/apps/details?id=com.welearnyoulearn.teacher",
     icon: BookOpen,
     accent: "teacher",
     name: "WLYL Teacher App",
@@ -87,6 +89,7 @@ export const apps: WlylApp[] = [
   },
   {
     slug: "student-app",
+    playStoreUrl: "https://play.google.com/store/apps/details?id=com.welearnyoulearn.student",
     icon: GraduationCap,
     accent: "student",
     name: "WLYL Student App",
@@ -115,6 +118,10 @@ export const apps: WlylApp[] = [
     relatedFeatures: ["daily-quiz", "daily-newspaper", "teacher-chat", "mobile-apps"],
   },
 ];
+
+// The WLYL developer page on Google Play, listing all three apps.
+export const playDeveloperUrl =
+  "https://play.google.com/store/apps/dev?id=5151259747250440877";
 
 export function getApp(slug: string) {
   return apps.find((a) => a.slug === slug);

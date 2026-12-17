@@ -10,7 +10,12 @@ export const siteConfig = {
   // Official profiles (LinkedIn, Instagram, YouTube, Google Play developer page).
   // Add each real profile URL here; they go into the Organization structured
   // data as sameAs, which helps Google tie them to WLYL.
-  sameAs: [] as string[],
+  sameAs: [
+    "https://play.google.com/store/apps/dev?id=5151259747250440877",
+    "https://play.google.com/store/apps/details?id=com.welearnyoulearn.wlyl",
+    "https://play.google.com/store/apps/details?id=com.welearnyoulearn.teacher",
+    "https://play.google.com/store/apps/details?id=com.welearnyoulearn.student",
+  ] as string[],
   description:
     "WLYL (We Learn You Learn) is a complete school ecosystem: school management software with admin, teacher, student and parent portals and apps. Built for CBSE and State Board schools across India.",
   keywords: [

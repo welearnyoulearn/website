@@ -62,7 +62,9 @@ export default async function AppDetailPage({
     featureList: app.featureList,
     publisher: { "@id": `${siteConfig.url}/#organization` },
     isPartOf: { "@id": `${siteConfig.url}/#software` },
-    ...(app.playStoreUrl ? { installUrl: app.playStoreUrl, downloadUrl: app.playStoreUrl } : {}),
+    ...(app.playStoreUrl
+      ? { installUrl: app.playStoreUrl, downloadUrl: app.playStoreUrl, sameAs: app.playStoreUrl }
+      : {}),
   };
 
   return (
@@ -80,7 +82,10 @@ export default async function AppDetailPage({
         actions={
           <>
             {app.playStoreUrl && (
-              <Button render={<a href={app.playStoreUrl} rel="noopener" />}>
+              <Button
+                size="lg"
+                render={<a href={app.playStoreUrl} target="_blank" rel="noopener" />}
+              >
                 <Smartphone className="size-4" />
                 Get it on Google Play
               </Button>
@@ -121,7 +126,7 @@ export default async function AppDetailPage({
             <h2 className="text-xl font-semibold">How to get it</h2>
             <p className="mt-3 text-muted-foreground leading-relaxed">
               {app.playStoreUrl
-                ? "Install it from Google Play, then sign in with the login your school gave you."
+                ? "Install it from Google Play on any Android phone, then sign in with the login your school gave you."
                 : "Your school gives you the app and your login when it sets you up on WLYL."}{" "}
               The same login also works on the web at{" "}
               <a href={siteConfig.appUrl} className="font-medium text-primary hover:underline">
@@ -129,6 +134,15 @@ export default async function AppDetailPage({
               </a>
               .
             </p>
+            {app.playStoreUrl && (
+              <Button
+                className="mt-5"
+                render={<a href={app.playStoreUrl} target="_blank" rel="noopener" />}
+              >
+                <Smartphone className="size-4" />
+                Get {app.name} on Google Play
+              </Button>
+            )}
           </div>
         </Reveal>
       </Section>
