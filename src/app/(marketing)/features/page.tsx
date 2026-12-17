@@ -6,9 +6,9 @@ import { RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { features } from "@/lib/features";
 
 export const metadata: Metadata = {
-  title: "Features — every part of the platform, in detail",
+  title: "Features — school management, apps and learning, in detail",
   description:
-    "How each part of WeLearnYouLearn works — the 5 portals, syllabus tracking, attendance, exam marks, fee management, expense management, feedback management, digital library, and more.",
+    "How each part of WLYL (We Learn You Learn) works: the 5 portals, parent, teacher and student apps, attendance, fees, exams and report cards, syllabus, daily quiz, teacher chat, daily newspaper and more.",
   alternates: { canonical: "/features" },
   openGraph: { url: "/features" },
 };
@@ -17,9 +17,9 @@ export default function FeaturesPage() {
   return (
     <>
       <Hero
-        eyebrow="Live today"
+        eyebrow="Every feature"
         title="Every feature, in detail."
-        description="A glimpse isn’t enough when you’re evaluating a platform for your school — here’s exactly how each part works."
+        description="A glimpse isn’t enough when you’re evaluating a platform for your school — here’s exactly how each part works, and which parts are still in pilot."
         className="pb-16 sm:pb-20"
       />
 

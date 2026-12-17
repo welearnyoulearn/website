@@ -11,6 +11,12 @@ import {
   CalendarClock,
   FileDown,
   ClipboardCheck,
+  ListChecks,
+  MessagesSquare,
+  Newspaper,
+  Search,
+  Gamepad2,
+  Smartphone,
 } from "lucide-react";
 
 export type FeatureStep = {
@@ -172,6 +178,7 @@ export const features: FeatureDetail[] = [
       "Results published to students and parents with a single action",
       "Parents are notified the moment results are released — no separate call",
       "Students see subject-wise marks, class averages, and rank",
+      "Marks with decimals, a marks CSV per exam, and report cards printed one page per student",
     ],
     steps: [
       {
@@ -480,6 +487,192 @@ export const features: FeatureDetail[] = [
           "A download history tells you what was exported, by whom, and when — full accountability for data access.",
       },
     ],
+  },
+  {
+    slug: "mobile-apps",
+    icon: Smartphone,
+    accent: "parent",
+    name: "Parent, Teacher & Student Apps",
+    tagline: "The school in every family's pocket",
+    summary:
+      "Android apps for parents, teachers and students, on top of the web portals. They read the same school data and send push notifications that open the right screen.",
+    glimpse:
+      "Separate apps for parents, teachers and students, with push notifications for results, exams and messages.",
+    bullets: [
+      "Parent app: attendance, fees, exams and mark sheets, calendar, syllabus, library and notifications, in English or Telugu",
+      "Parents with more than one child switch between them in the header",
+      "Teacher app: class marks and results, exam schedule, syllabus and student doubts, with push alerts",
+      "Student app: results, daily quiz, doubts, newspaper and class notifications, with push alerts",
+      "Apps stay signed in until the user logs out or changes their password",
+      "Signing a teacher or student out from school (deactivation, credential reset) also stops their phone alerts",
+    ],
+    steps: [
+      {
+        step: "01",
+        title: "The school gives each person their login",
+        description:
+          "The same login works on the web portal and in the app for that role.",
+      },
+      {
+        step: "02",
+        title: "Push notifications open the right screen",
+        description:
+          "A result, an exam, a doubt answer or a teacher's reply opens straight on that screen in the app.",
+      },
+    ],
+    note: "The apps are given to families and staff through their school. Ask us which apps are available for your school.",
+  },
+  {
+    slug: "daily-quiz",
+    icon: ListChecks,
+    accent: "student",
+    name: "Daily Quiz & Question Bank",
+    tagline: "Five minutes a day on what the class just covered",
+    summary:
+      "Every school day, each student gets one question per subject on the topics their teacher marked covered, then sees the answers with explanations straight away.",
+    glimpse:
+      "A short daily quiz built from your syllabus, with points, streaks, a leaderboard and a weekly report for parents.",
+    bullets: [
+      "Questions are prepared once, when the syllabus is set up, from the subject's syllabus and textbook",
+      "Each question is checked by a second, independent answer before it is published",
+      "Questions in English, Telugu or Hindi, per subject",
+      "Only topics the teacher marked completed are asked; nothing ever completed means revision of wrong answers",
+      "Points, streaks, a class leaderboard and a weekly report for parents",
+      "Students can report a question, and reported questions are taken down for review",
+      "Not sure about an answer? The student asks their teacher right from the quiz",
+    ],
+    steps: [
+      {
+        step: "01",
+        title: "Teacher marks a topic covered",
+        description:
+          "The next quiz asks about it. Questions come from a bank prepared from the syllabus and textbooks.",
+      },
+      {
+        step: "02",
+        title: "Students take a 5-minute quiz",
+        description:
+          "One question per subject. When they finish, they see their score and every explanation.",
+      },
+      {
+        step: "03",
+        title: "Doubts go to the right teacher",
+        description:
+          "A student who is still confused asks the subject teacher, and proves they understood with a fresh question.",
+      },
+    ],
+    note: "The Daily Quiz is switched on school by school as part of our pilot.",
+  },
+  {
+    slug: "teacher-chat",
+    icon: MessagesSquare,
+    accent: "teacher",
+    name: "Teacher Chat",
+    tagline: "Students ask doubts; parents can read every message",
+    summary:
+      "A student asks their subject teacher a doubt in a chat. Parents can read every message, and the school sets chat hours and can review reports.",
+    glimpse:
+      "Student-to-teacher doubt chat with parents able to read along, school-set chat hours and follow-up for waiting questions.",
+    bullets: [
+      "A student sees their class's teachers, one row per subject, plus the class teacher",
+      "Each doubt is its own conversation, closed when the student says they understand",
+      "Parents read every message for their child and can report a chat to the school",
+      "Chat hours set by the school; teachers are alerted only during those hours",
+      "Phone numbers, email addresses, ID numbers and links are refused in messages",
+      "The school is told when a doubt waits more than two school days for a reply",
+    ],
+    steps: [
+      {
+        step: "01",
+        title: "The school opens chat class by class",
+        description:
+          "A student also needs a linked parent account before they can send a message.",
+      },
+      {
+        step: "02",
+        title: "Student asks, teacher answers",
+        description:
+          "The doubt goes to the subject teacher, or the class teacher if no subject teacher is assigned.",
+      },
+      {
+        step: "03",
+        title: "Parents and the school stay in the loop",
+        description:
+          "Parents get one evening note on days with new messages. The school sees waiting chats and reply times per teacher.",
+      },
+    ],
+    note: "Teacher Chat is new and is going through review before schools switch it on.",
+  },
+  {
+    slug: "daily-newspaper",
+    icon: Newspaper,
+    accent: "amber",
+    name: "Daily Newspaper",
+    tagline: "A short, checked newspaper every morning for grades 6 to 10",
+    summary:
+      "Each morning students in grades 6 to 10 get three or four short notes on science, technology, health, environment and general knowledge, with one question to answer.",
+    glimpse:
+      "Short daily notes from trusted science and news sources, checked before they are published, with a question and reward points.",
+    bullets: [
+      "Stories come only from a short list of trusted sources such as NASA, ESA, WHO and PIB",
+      "Every note is checked against its source before it is published; nothing unchecked goes out",
+      "Each note has a headline, why it matters, something to try today and a link to the source",
+      "One question a day, with points that count towards the same balance as the Daily Quiz",
+      "Published at 6:00 am IST, with one reminder at 7:00 am for students who haven't read it",
+    ],
+    steps: [
+      {
+        step: "01",
+        title: "The edition is built overnight",
+        description:
+          "Notes are written from the source article only, then checked. If too few pass, students get one Big Idea instead.",
+      },
+      {
+        step: "02",
+        title: "Students read and answer",
+        description:
+          "They tap I've read it, answer one question and earn points.",
+      },
+    ],
+    note: "The Daily Newspaper is switched on school by school.",
+  },
+  {
+    slug: "student-search",
+    icon: Search,
+    accent: "student",
+    name: "Safe Student Search",
+    tagline: "A study search box that parents agree to and can see",
+    summary:
+      "Students look up study topics in English, Telugu or Hindi. Results come with a summary card and matching chapters from their own textbooks, and parents can see what was searched.",
+    glimpse:
+      "Parent-approved search for study topics, with textbook matches and unsuitable searches stopped before they reach the web.",
+    bullets: [
+      "Works only when the school switches it on and a parent agrees",
+      "Search in English, Telugu or Hindi",
+      "A card with a quick answer, a word meaning or a short encyclopedia summary",
+      "Matching chapters from the student's own grade textbooks",
+      "Adult, dangerous and personal-detail searches are stopped and never sent to the web",
+      "Parents can see and delete their child's searches; history is kept for 30 days",
+    ],
+    note: "Student Search is new and is going through review before schools switch it on.",
+  },
+  {
+    slug: "student-games",
+    icon: Gamepad2,
+    accent: "amber",
+    name: "Memory Games",
+    tagline: "Short brain games with a daily challenge",
+    summary:
+      "Five quick memory games in the student portal and app, each with a classic mode and one daily puzzle that every student gets the same day.",
+    glimpse:
+      "Five short memory games with personal bests and a daily puzzle.",
+    bullets: [
+      "Flip Pairs, Echo, Glimpse, Number Recall and Odd Shade",
+      "Classic mode plus one daily puzzle per game per day",
+      "Personal best saved for every game",
+      "Sound is off by default",
+    ],
+    note: "Memory Games are switched on school by school.",
   },
 ];
 

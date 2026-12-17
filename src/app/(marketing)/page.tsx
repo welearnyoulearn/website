@@ -19,11 +19,16 @@ import {
   ClipboardCheck,
   Megaphone,
   MessageSquare,
-  Zap,
   CreditCard,
   BookMarked,
   CalendarDays,
   FileDown,
+  Smartphone,
+  ListChecks,
+  MessagesSquare,
+  Newspaper,
+  Search,
+  Gamepad2,
 } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -32,7 +37,7 @@ export const metadata: Metadata = {
       "WLYL (We Learn You Learn) · School Management Software for Indian Schools",
   },
   description:
-    "WLYL is a school and student management platform for CBSE and State Board schools: attendance, fees, marks, syllabus and parent, teacher and student apps in one place.",
+    "WLYL is a school ecosystem for CBSE and State Board schools: school and student management, attendance, fees, exams and report cards, plus parent, teacher and student apps.",
 };
 
 const highlights = [
@@ -76,7 +81,7 @@ const highlights = [
     icon: CalendarClock,
     title: "Exam schedule & marks",
     description:
-      "Admin schedules exams, teachers enter marks per subject, results release to students and parents with a single action.",
+      "Admin schedules exams, teachers enter marks per subject, results release to students and parents with a single action. Report cards print one page per student.",
   },
   {
     n: "07",
@@ -115,6 +120,13 @@ const highlights = [
   },
   {
     n: "12",
+    icon: Smartphone,
+    title: "Parent, teacher and student apps",
+    description:
+      "Android apps for every family and teacher, with push notifications that open the right screen. The parent app works in English or Telugu.",
+  },
+  {
+    n: "13",
     icon: HeartHandshake,
     title: "Hands-on support",
     description:
@@ -122,13 +134,12 @@ const highlights = [
   },
 ];
 
-const aiItems = [
-  { title: "Doubt answering", status: "Live", description: "Llama 3.3 70B via Groq — instant first-pass answers to student questions." },
-  { title: "Lesson planning", status: "Built", description: "Drafts lesson plans from your syllabus data — ready to activate." },
-  { title: "Daily Knowledge", status: "Built", description: "AI-curated articles and quizzes pushed to students daily." },
-  { title: "Weekly AI tests", status: "Built", description: "MCQ tests auto-generated every Sunday from the curriculum." },
-  { title: "School health reports", status: "Built", description: "Composite analytics across attendance, marks, tasks, and fees." },
-  { title: "Homework suggestions", status: "Built", description: "Auto-suggests homework when a teacher marks a topic covered." },
+const learningItems = [
+  { icon: ListChecks, title: "Daily Quiz & question bank", status: "Pilot", href: "/features/daily-quiz", description: "Five minutes a day on the topics the class just covered, with explanations, points, streaks and a weekly parent report." },
+  { icon: MessagesSquare, title: "Teacher Chat", status: "In review", href: "/features/teacher-chat", description: "Students ask their subject teacher a doubt; parents can read every message and the school sets chat hours." },
+  { icon: Newspaper, title: "Daily Newspaper", status: "Pilot", href: "/features/daily-newspaper", description: "Short, checked notes on science, health and the world every morning for grades 6 to 10, with one question." },
+  { icon: Search, title: "Safe Student Search", status: "In review", href: "/features/student-search", description: "Parent-approved study search in English, Telugu or Hindi, with matches from the student's own textbooks." },
+  { icon: Gamepad2, title: "Memory Games", status: "Pilot", href: "/features/student-games", description: "Five short memory games with personal bests and one daily puzzle." },
 ];
 
 const comingSoon = [
@@ -141,14 +152,14 @@ const comingSoon = [
   {
     icon: CreditCard,
     title: "Online fee payments",
-    description: "Parents pay fees online via Cashfree — transaction bookkeeping and ledger done, live API connection remaining.",
-    badge: "In integration",
+    description: "Today parents pay through the school's UPI QR and the school confirms the payment. A direct payment gateway is next.",
+    badge: "Next",
   },
   {
-    icon: Zap,
-    title: "AI functions, activating soon",
-    description: "13 AI functions already built and tested — lesson planning, daily knowledge, weekly tests, and more. Being wired to screens.",
-    badge: "Activating soon",
+    icon: CalendarDays,
+    title: "Timetable",
+    description: "The full timetable workflow is built and waiting for final sign-off before it goes to schools.",
+    badge: "Awaiting sign-off",
   },
 ];
 
@@ -253,7 +264,7 @@ export default function HomePage() {
             {[
               { value: "5", label: "portals in one platform" },
               { value: "11+", label: "live modules today" },
-              { value: "13", label: "AI functions built" },
+              { value: "3", label: "mobile apps: parent, teacher, student" },
               { value: "0", label: "paper registers needed" },
             ].map((s) => (
               <RevealItem key={s.label}>
@@ -369,48 +380,35 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* AI section */}
+      {/* Learning section */}
       <section className="py-24 sm:py-32">
         <div className="mx-auto max-w-6xl px-6">
           <Reveal>
-            <p className="font-mono text-xs tracking-widest uppercase text-muted-foreground">AI layer</p>
-            <div className="mt-4 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-balance max-w-xl">
-                AI built in from day one. Not bolted on later.
-              </h2>
-              <Button className="shrink-0" render={<Link href="/investors#ai" />}>
-                See the full AI roadmap
-                <ArrowRight className="size-4" />
-              </Button>
-            </div>
+            <p className="font-mono text-xs tracking-widest uppercase text-muted-foreground">New for students and teachers</p>
+            <h2 className="mt-4 text-3xl sm:text-4xl font-semibold tracking-tight text-balance max-w-xl">
+              More than school management: a daily learning habit.
+            </h2>
             <p className="mt-4 max-w-2xl text-muted-foreground leading-relaxed">
-              13 AI functions — written, tested, and built on Llama 3.3 70B via Groq.{" "}
-              <span className="font-medium text-foreground">Live today:</span> The Doubt Center AI answers student questions in seconds — a teacher reviews and confirms before the student sees a final reply. No raw AI output, no hallucination risk.
+              WLYL now goes beyond running the school. These learning features are switched on school by school, and each one keeps parents in view.
             </p>
           </Reveal>
 
           <Reveal delay={0.1} className="mt-10">
             <div className="divide-y border-t">
-              {aiItems.map((item) => (
-                <div key={item.title} className="flex items-baseline gap-6 py-5 sm:gap-10">
-                  <span className={`shrink-0 w-12 font-mono text-xs ${item.status === "Live" ? "text-primary font-semibold" : "text-muted-foreground/40"}`}>
+              {learningItems.map((item) => (
+                <Link key={item.title} href={item.href} className="group flex items-baseline gap-6 py-5 sm:gap-10">
+                  <span className={`shrink-0 w-20 font-mono text-xs ${item.status === "Pilot" ? "text-primary font-semibold" : "text-muted-foreground/60"}`}>
                     {item.status}
                   </span>
                   <div className="flex min-w-0 flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-6">
-                    <p className="text-sm font-semibold shrink-0">{item.title}</p>
+                    <p className="flex items-center gap-2 text-sm font-semibold shrink-0 group-hover:text-primary transition-colors">
+                      <item.icon className="size-4 text-muted-foreground" aria-hidden />
+                      {item.title}
+                    </p>
                     <p className="text-sm text-muted-foreground leading-relaxed">{item.description}</p>
                   </div>
-                </div>
-              ))}
-              <div className="pt-4">
-                <Link
-                  href="/investors#ai"
-                  className="text-xs text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1"
-                >
-                  Full AI roadmap in the investor overview
-                  <ArrowUpRight className="size-3" />
                 </Link>
-              </div>
+              ))}
             </div>
           </Reveal>
         </div>
@@ -425,7 +423,7 @@ export default function HomePage() {
               Building openly. Here&apos;s what&apos;s next.
             </h2>
             <p className="mt-4 max-w-xl text-muted-foreground leading-relaxed">
-              The hard parts — data models, backend logic, AI functions — are already built. What&apos;s left is connecting the live APIs and wiring functions to their screens.
+              Here is what we are connecting next. We only list a feature as live once schools can use it.
             </p>
           </Reveal>
           <RevealGroup className="mt-10 divide-y border-t" stagger={0.06}>
