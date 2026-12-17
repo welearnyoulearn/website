@@ -7,6 +7,10 @@ const productLinks = [
   { href: "/features/fee-management", label: "Fee management" },
   { href: "/features/attendance", label: "Attendance tracking" },
   { href: "/features/feedback-management", label: "Feedback management" },
+  { href: "/apps", label: "Apps" },
+  { href: "/apps/parent-app", label: "Parent app" },
+  { href: "/apps/teacher-app", label: "Teacher app" },
+  { href: "/apps/student-app", label: "Student app" },
   { href: "/pricing", label: "Pricing" },
 ];
 
@@ -14,6 +18,7 @@ const companyLinks = [
   { href: "/about", label: "About" },
   { href: "/investors", label: "For investors" },
   { href: "/contact", label: "Contact" },
+  { href: "https://www.welearnyoulearn.com", label: "Sign in to WLYL" },
 ];
 
 export function Footer() {

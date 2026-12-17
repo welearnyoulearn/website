@@ -5,6 +5,12 @@ export const siteConfig = {
   // searches for "WLYL" or "we learn you learn" match this site.
   alternateNames: ["WLYL", "We Learn You Learn", "WeLearn YouLearn", "welearnyoulearn"],
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://welcome.welearnyoulearn.com",
+  // The product itself, where schools, teachers, students and parents sign in.
+  appUrl: "https://www.welearnyoulearn.com",
+  // Official profiles (LinkedIn, Instagram, YouTube, Google Play developer page).
+  // Add each real profile URL here; they go into the Organization structured
+  // data as sameAs, which helps Google tie them to WLYL.
+  sameAs: [] as string[],
   description:
     "WLYL (We Learn You Learn) is a complete school ecosystem: school management software with admin, teacher, student and parent portals and apps. Built for CBSE and State Board schools across India.",
   keywords: [
@@ -24,6 +30,10 @@ export const siteConfig = {
     "student management platform",
     "school ERP software India",
     "school management app for parents",
+    "WLYL parent app",
+    "WLYL teacher app",
+    "WLYL student app",
+    "about WLYL",
     "school ecosystem",
     "school ecosystem platform",
     "school management app",

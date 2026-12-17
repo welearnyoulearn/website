@@ -6,12 +6,34 @@ import { Hero } from "@/components/marketing/hero";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { DotField } from "@/components/marketing/graphics/dot-field";
 import { team } from "@/lib/team";
+import Link from "next/link";
+import { siteConfig } from "@/lib/site-config";
+import { apps } from "@/lib/apps";
 import { Target, Layers, ShieldCheck } from "lucide-react";
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "@id": `${siteConfig.url}/about#page`,
+  url: `${siteConfig.url}/about`,
+  name: "About WLYL (We Learn You Learn)",
+  inLanguage: "en-IN",
+  isPartOf: { "@id": `${siteConfig.url}/#website` },
+  about: { "@id": `${siteConfig.url}/#organization` },
+  mainEntity: { "@id": `${siteConfig.url}/#organization` },
+};
+
+const glance = [
+  { label: "What it is", value: "A school management platform and school ecosystem" },
+  { label: "Who uses it", value: "School admins, teachers, students and parents" },
+  { label: "Where", value: "CBSE and State Board schools across India" },
+  { label: "How", value: "Web portals plus parent, teacher and student apps" },
+];
+
 export const metadata: Metadata = {
-  title: "About",
+  title: "About WLYL (We Learn You Learn) — who we are",
   description:
-    "WeLearnYouLearn is building one shared platform for school admins, teachers, students and parents in India.",
+    "About WLYL (We Learn You Learn): one school ecosystem for admins, teachers, students and parents in India, with web portals and parent, teacher and student apps.",
   alternates: { canonical: "/about" },
   openGraph: { url: "/about" },
 };
@@ -43,11 +65,66 @@ const values = [
 export default function AboutPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       <Hero
+        eyebrow="About WLYL"
         title="One platform, built for schools first"
         description="WeLearnYouLearn started with a simple observation: schools juggle attendance registers, fee ledgers, and syllabus tracking across tools that don't talk to each other. We built one that does."
         variant="cool"
       />
+
+      {/* Who we are — the short introduction search results and new visitors need */}
+      <section className="py-20 sm:py-24">
+        <div className="mx-auto max-w-4xl px-6">
+          <Reveal>
+            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight">
+              What is WLYL?
+            </h2>
+            <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
+              WLYL, short for We Learn You Learn, is a school management
+              platform for Indian schools. The school office runs attendance,
+              fees, expenses, exams and marks, syllabus, the library and the
+              calendar in one place. Teachers, students and parents each get
+              their own portal and app on the same data, so attendance marked by a
+              teacher shows up for the parent straight away.
+            </p>
+          </Reveal>
+          <RevealGroup className="mt-10 grid gap-4 sm:grid-cols-2" stagger={0.06}>
+            {glance.map((g) => (
+              <RevealItem key={g.label}>
+                <div className="h-full rounded-xl border bg-card p-5">
+                  <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+                    {g.label}
+                  </p>
+                  <p className="mt-2 font-medium">{g.value}</p>
+                </div>
+              </RevealItem>
+            ))}
+          </RevealGroup>
+          <Reveal>
+            <p className="mt-8 text-muted-foreground">
+              See the{" "}
+              {apps.map((a, i) => (
+                <span key={a.slug}>
+                  {i > 0 && (i === apps.length - 1 ? " and " : ", ")}
+                  <Link href={`/apps/${a.slug}`} className="font-medium text-primary hover:underline">
+                    {a.audience.toLowerCase().replace(/s$/, "")} app
+                  </Link>
+                </span>
+              ))}
+              , or{" "}
+              <Link href="/features" className="font-medium text-primary hover:underline">
+                every feature
+              </Link>
+              .
+            </p>
+          </Reveal>
+        </div>
+      </section>
 
       {/* Mission — large pull-quote, not a card */}
       <section className="relative overflow-hidden py-24 sm:py-32">
