@@ -26,9 +26,9 @@ const tiers = [
     tagline: "Core school operations, nothing extra.",
     priceNote: "per month",
     features: [
-      "School Admin, Teacher, Student & Parent portals",
+      "School Admin & Teacher portals",
       "Syllabus subscription & coverage tracking",
-      "Timetable, attendance & fee management",
+      "Attendance & fee management",
       "Expense management with audit trail",
       "Academic analytics & reporting",
       "Email support",
@@ -41,6 +41,7 @@ const tiers = [
     highlighted: true,
     features: [
       "Everything in Basic",
+      "Student & Parent portals",
       "WhatsApp messaging credits included*",
       "Online fee payments*",
       "Usage-based billing for overage",
@@ -54,7 +55,6 @@ const tiers = [
     features: [
       "Everything in Standard",
       "Higher WhatsApp messaging allowance*",
-      "Watchline API request monitoring",
       "Dedicated onboarding",
       "Priority support with faster SLA",
     ],
@@ -62,23 +62,23 @@ const tiers = [
 ];
 
 const comparisonRows = [
-  { label: "Admin, Teacher, Student & Parent portals", basic: true, standard: true, premium: true },
+  { label: "Admin & Teacher portals", basic: true, standard: true, premium: true },
+  { label: "Student & Parent portals", basic: false, standard: true, premium: true },
   { label: "Syllabus subscription & coverage tracking", basic: true, standard: true, premium: true },
-  { label: "Timetable & attendance management", basic: true, standard: true, premium: true },
+  { label: "Attendance management", basic: true, standard: true, premium: true },
   { label: "Fee management (offline payment tracking)", basic: true, standard: true, premium: true },
   { label: "Expense management & audit trail", basic: true, standard: true, premium: true },
   { label: "Academic & school-wide analytics", basic: true, standard: true, premium: true },
   { label: "WhatsApp messaging credits*", basic: false, standard: true, premium: true },
   { label: "Online fee payments*", basic: false, standard: true, premium: true },
   { label: "Usage-based overage billing", basic: false, standard: true, premium: true },
-  { label: "Watchline (API monitoring)", basic: false, standard: false, premium: true },
   { label: "Support level", basic: "Email", standard: "Priority", premium: "Priority + faster SLA" },
 ];
 
 const faqs = [
   {
     q: "What determines which features my school gets?",
-    a: "Every feature on the platform — Timetable, Fee Management, Watchline, WhatsApp credits and more — is independently switchable per plan from our own admin panel, so what you see above reflects exactly what's configurable today.",
+    a: "Each feature — attendance, syllabus, exams and marks, fee management, expenses, the digital library and more — is switched on or off per plan from our own admin panel. Student and Parent portals are included from Standard up, and can also be switched on for an individual school. Tell us what your school needs and we'll confirm exactly what your plan includes.",
   },
   {
     q: "Are WhatsApp reminders and online payments available right now?",
@@ -103,7 +103,7 @@ export default function PricingPage() {
             <SectionHeading
               eyebrow="Pricing"
               title="Plans built around how much of the platform you need"
-              description="All plans include the core portals and syllabus system. Higher tiers unlock messaging, payments and monitoring. Contact us for current pricing."
+              description="All plans include the Admin and Teacher portals and the syllabus system. Higher tiers add the Student and Parent portals, messaging and payments. Contact us for current pricing."
               align="left"
             />
           </Reveal>

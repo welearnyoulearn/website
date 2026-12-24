@@ -56,7 +56,7 @@ const techPoints = [
     icon: GitCommit,
     title: "Feature control as a product, not a config file",
     description:
-      "Every feature — Timetable, Fee Management, Watchline, WhatsApp credits — is independently switchable per pricing tier from an internal admin panel, with every change audit-logged with before/after state.",
+      "Every feature — attendance, syllabus, exams and marks, fee management, the digital library and more — is independently switchable per pricing tier from an internal admin panel, with every change audit-logged with before/after state.",
   },
 ];
 
@@ -82,12 +82,6 @@ const aiPoints = [
     status: "Built, dormant",
     description:
       "Composite analysis across attendance, marks, tasks and fees.",
-  },
-  {
-    title: "Weekly AI test generation",
-    status: "Built, dormant",
-    description:
-      "A scheduled job already generates an AI weekly MCQ test every Sunday — the student-facing screen to take it isn’t live yet.",
   },
   {
     title: "PDF syllabus extraction",
@@ -123,15 +117,12 @@ const roadmap = [
       "School Health Score — single composite wellness metric",
       "Syllabus Predictor — AI-forecasted completion date per subject",
       "Anonymous Class Pulse — anonymous student feedback loop",
-      "Printable report cards",
     ],
   },
   {
     icon: Wrench,
     title: "In progress / needs finishing",
     items: [
-      "Persistent login for students and parents",
-      "Surfacing the already-built Weekly AI Test to students",
       "Teacher performance analytics",
     ],
   },
@@ -271,6 +262,11 @@ export default function InvestorsPage() {
         </RevealGroup>
         <Reveal delay={0.2}>
           <p className="mt-14 max-w-2xl border-t pt-8 text-sm text-muted-foreground leading-relaxed">
+            Already shipped from earlier versions of this list: printable
+            report cards (one page per student), and the parent and student
+            apps staying signed in.
+          </p>
+          <p className="mt-4 max-w-2xl text-sm text-muted-foreground leading-relaxed">
             The pattern across nearly every &ldquo;not yet done&rdquo; item: the
             hard part — data model, backend logic, AI functions — is already
             built. What&rsquo;s outstanding is largely UI wiring and third-party API

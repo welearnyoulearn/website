@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 export function PricingCard({
   name,
   tagline,
-  price = "Contact us",
+  price,
   priceNote,
   features,
   highlighted = false,
@@ -39,8 +39,8 @@ export function PricingCard({
         <p className="mt-1 text-sm text-muted-foreground">{tagline}</p>
 
         <div className="mt-6">
-          <span className="text-3xl font-semibold tracking-tight">{price}</span>
-          {priceNote && (
+          <span className="text-3xl font-semibold tracking-tight">{price ?? "Contact us"}</span>
+          {price && priceNote && (
             <span className="ml-1.5 text-sm text-muted-foreground">
               {priceNote}
             </span>

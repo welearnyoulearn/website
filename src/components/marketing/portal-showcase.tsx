@@ -13,7 +13,7 @@ const portals = [
     description:
       "Everything that used to live in registers, Excel sheets, and separate software — attendance, fees, expenses, staff, exams, and announcements — unified in one screen.",
     items: [
-      { title: "School-wide overview dashboard", detail: "See attendance, fees, and tasks at a glance — every morning, not end of month." },
+      { title: "School-wide overview dashboard", detail: "See attendance and fees at a glance — every morning, not end of month." },
       { title: "Fee collection, ledger & waivers", detail: "Grade-based structures, cash/cheque/UPI, full history. Outstanding dues visible in seconds." },
       { title: "Expense management & audit trail", detail: "Log, categorize, attach bills. Full trail of who logged what and when." },
       { title: "Exam schedule & marks release", detail: "Schedule exams, release marks — parents notified the moment results are out." },
@@ -32,9 +32,9 @@ const portals = [
       { title: "One-tap attendance marking per class", detail: "Mark a class in under 30 seconds. Admin sees the update in real time." },
       { title: "Syllabus coverage tracking by topic", detail: "Mark topics covered as you go. Students and parents see progress automatically." },
       { title: "Marks entry & exam schedule view", detail: "Enter marks directly from the exam schedule — no separate spreadsheet." },
-      { title: "Digital library access by grade & subject", detail: "School-managed resources, always current, accessible from anywhere." },
+      { title: "Digital library access by grade & subject", detail: "A curated library provided with the platform, accessible from anywhere." },
       { title: "Academic calendar — holidays, events", detail: "One calendar. No version mismatch between teachers, admin, or parents." },
-      { title: "School announcements", detail: "Receive targeted school-wide or grade-specific notices instantly." },
+      { title: "School announcements", detail: "See targeted school-wide or grade-specific notices in your portal." },
     ],
   },
   {
@@ -66,7 +66,7 @@ const portals = [
       { title: "Fee ledger, payment history & waivers", detail: "See exactly what's owed, what's paid, and any active waivers." },
       { title: "Syllabus coverage — what's been taught so far", detail: "Follow your child's learning week by week, not just at parent-teacher meetings." },
       { title: "Academic calendar", detail: "Holidays, exams, and events — always the current version." },
-      { title: "School announcements", detail: "Targeted notices from the school, delivered directly." },
+      { title: "School announcements", detail: "Targeted notices from the school, shown in your portal." },
     ],
   },
 ];
