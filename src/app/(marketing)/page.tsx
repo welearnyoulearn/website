@@ -104,7 +104,7 @@ const highlights = [
     icon: BookMarked,
     title: "Digital library",
     description:
-      "School-managed resources by grade and subject — accessible to teachers, students, and parents from their own portals.",
+      "A curated digital library by grade and subject, provided with the platform — accessible to teachers, students, and parents from their own portals.",
   },
   {
     n: "10",
@@ -173,7 +173,7 @@ export default function HomePage() {
   return (
     <>
       <Hero
-        eyebrow="Now live — powering schools across India"
+        eyebrow="Now live at Gitanjali English Medium School"
         title={<>Replace registers, Excel, and WhatsApp.<br className="hidden sm:block" /> Run everything from one platform.</>}
         description="WLYL (We Learn You Learn) is school management software that gives the School Admin, Teacher, Student, and Parent each their own portal, all reading from the same data. Built for CBSE and State Board schools."
         actions={
@@ -505,7 +505,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl px-6">
           <Reveal>
             <p className="text-center text-sm font-medium text-muted-foreground">
-              Trusted by schools across India
+              Live at Gitanjali English Medium School
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-x-12 gap-y-6">
               {trustedSchools.map((school) => (

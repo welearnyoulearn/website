@@ -42,7 +42,7 @@ export const apps: WlylApp[] = [
       "Fees due, fees paid and receipts",
       "Exam schedule, marks and mark sheets",
       "Academic calendar, syllabus progress and library",
-      "Push notifications for results, exams, fees, absences and messages",
+      "Push notifications for results, exams and messages. Absence emails on the day.",
       "Parents with more than one child switch between them in the header",
       "Available in English and Telugu",
       "Stays signed in until the parent logs out or changes their password",
@@ -76,7 +76,7 @@ export const apps: WlylApp[] = [
       "Exam schedule for every class they teach",
       "Syllabus progress, chapter by chapter",
       "Student doubts in one place (teacher chat is in review)",
-      "Push alerts for exams, messages and school notices",
+      "Push alerts for exams and messages; school notices show in the app",
       "Signing a teacher out from school also stops their phone alerts",
     ],
     featureList: [

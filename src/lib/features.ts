@@ -88,7 +88,7 @@ export const features: FeatureDetail[] = [
     glimpse:
       "Subscribe once to a shared curriculum library — it flows automatically into teacher assignments, coverage tracking, and what parents see.",
     bullets: [
-      "Central master curriculum library — subjects, chapters, topics, homework/quiz tasks",
+      "Central master curriculum library — subjects, chapters and topics",
       "Supports CBSE, APSSC/SSC (Andhra Pradesh State Board), or both",
       "Combined-board option and a separate Extra Subjects category (Dance, Music, Art)",
       "Teachers mark topics covered as they teach, with a date",
@@ -99,7 +99,7 @@ export const features: FeatureDetail[] = [
         step: "01",
         title: "Built once, at the platform level",
         description:
-          "Subjects, chapters, topics and homework/quiz tasks are maintained centrally as a master curriculum library — for CBSE, APSSC/SSC, or both.",
+          "Subjects, chapters and topics are maintained centrally as a master curriculum library — for CBSE, APSSC/SSC, or both.",
       },
       {
         step: "02",
@@ -120,7 +120,6 @@ export const features: FeatureDetail[] = [
           "When a teacher marks a topic covered, that single action updates the school's coverage analytics, the student's syllabus view, and what a parent sees.",
       },
     ],
-    note: "An \"auto-suggest homework\" button exists in the teacher screen when a topic is marked covered — this AI backend is still being wired in and isn't live yet.",
   },
   {
     slug: "attendance",
@@ -177,7 +176,7 @@ export const features: FeatureDetail[] = [
       "Admin tracks marks-entry status per subject — nothing gets missed",
       "Results published to students and parents with a single action",
       "Parents are notified the moment results are released — no separate call",
-      "Students see subject-wise marks, class averages, and rank",
+      "Students see subject-wise marks and their result",
       "Marks with decimals, a marks CSV per exam, and report cards printed one page per student",
     ],
     steps: [
@@ -378,29 +377,28 @@ export const features: FeatureDetail[] = [
     name: "Digital Library",
     tagline: "One shared library for every portal",
     summary:
-      "A school-managed digital library accessible to students, teachers, and parents from their own portals — resources organized by grade, subject, and type.",
+      "A curated digital library by grade and subject, provided with the platform — students, teachers, and parents each open it from their own portal.",
     glimpse:
-      "School-managed digital resources — accessible by teachers, students, and parents from their own portals, organized by grade and subject.",
+      "A curated digital library by grade and subject, provided with the platform — open to teachers, students, and parents from their own portals.",
     bullets: [
-      "School admin uploads and manages library resources",
-      "Resources organized by grade, subject, and content type",
+      "Curated books and materials by grade and subject, provided with the platform",
+      "Students and parents see the materials for the student's own grade",
       "Teachers, students, and parents each have their own portal access",
-      "Students browse by subject or grade without leaving their portal",
-      "Teachers can reference the same resources they assign",
+      "Students browse by subject without leaving their portal",
       "Accessible on any device — no separate app needed",
     ],
     steps: [
       {
         step: "01",
-        title: "Admin populates the library",
+        title: "Materials come with the platform",
         description:
-          "Upload PDFs, links, or documents organized by grade and subject — the library is as detailed or as simple as you want.",
+          "WLYL provides curated books and materials by grade and subject. When your school subscribes to a subject, its materials appear in the library.",
       },
       {
         step: "02",
-        title: "Teachers reference their resources",
+        title: "Teachers see their classes' materials",
         description:
-          "Teachers see the same library from their portal — making it easy to point students to materials they've already reviewed.",
+          "Teachers open the library from their portal and see the materials for the classes and subjects they teach.",
       },
       {
         step: "03",
